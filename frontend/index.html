@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Kenya Library Management System | Modern Library Suite</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Collapsible Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-book-open"></i>
+                    <div class="logo-text">
+                        <span>Kenya Library</span>
+                        <small>Management System</small>
+                    </div>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" data-page="dashboard" class="nav-item active">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" data-page="books" class="nav-item">
+                    <i class="fas fa-book"></i>
+                    <span>Books</span>
+                </a>
+                <a href="#" data-page="members" class="nav-item">
+                    <i class="fas fa-users"></i>
+                    <span>Members</span>
+                </a>
+                <a href="#" data-page="loans" class="nav-item">
+                    <i class="fas fa-exchange-alt"></i>
+                    <span>Borrow & Return</span>
+                </a>
+                <a href="#" data-page="reports" class="nav-item">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Reports</span>
+                </a>
+                <a href="#" data-page="fines" class="nav-item">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <span>Fines & Payments</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info" id="userInfo">
+                    <i class="fas fa-user-circle"></i>
+                    <div class="user-details">
+                        <span class="user-name" id="userName">Guest</span>
+                        <span class="user-role" id="userRole">Not logged in</span>
+                    </div>
+                </div>
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navigation Bar -->
+            <header class="top-bar">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="top-bar-title">
+                    <h1 id="pageTitle">Dashboard</h1>
+                </div>
+                <div class="top-bar-actions">
+                    <div class="currency-display">
+                        <span class="currency-badge">
+                            <i class="fas fa-coins"></i>
+                            <span>KES</span>
+                        </span>
+                    </div>
+                    <div class="notification-bell" id="notificationBell">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge" id="notificationBadge">0</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dynamic Content Pages -->
+            <div class="page-container" id="pageContainer">
+                <!-- Dashboard Page -->
+                <div id="dashboard-page" class="page active">
+                    <div class="stats-grid" id="statsGrid"></div>
+                    <div class="dashboard-row">
+                        <div class="chart-card">
+                            <div class="card-header">
+                                <h3>Monthly Loan Activity</h3>
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <canvas id="loansChart" height="200"></canvas>
+                        </div>
+                        <div class="recent-activity-card">
+                            <div class="card-header">
+                                <h3>Recent Loans</h3>
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="recent-list" id="recentLoansList"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Books Page -->
+                <div id="books-page" class="page">
+                    <div class="page-header">
+                        <h2>Book Management</h2>
+                        <button class="btn-primary" id="addBookBtn"><i class="fas fa-plus"></i> Add Book</button>
+                    </div>
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="bookSearch" placeholder="Search by title, author, or ISBN...">
+                        <select id="bookCategoryFilter">
+                            <option value="">All Categories</option>
+                        </select>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table" id="booksTable">
+                            <thead>
+                                <tr><th>ISBN</th><th>Title</th><th>Author</th><th>Category</th><th>Total</th><th>Available</th><th>Actions</th></tr>
+                            </thead>
+                            <tbody id="booksTableBody"></tbody>
+                        </table>
+                    </div>
+                    <div class="pagination" id="booksPagination"></div>
+                </div>
+
+                <!-- Members Page -->
+                <div id="members-page" class="page">
+                    <div class="page-header">
+                        <h2>Member Management</h2>
+                        <button class="btn-primary" id="addMemberBtn"><i class="fas fa-user-plus"></i> Add Member</button>
+                    </div>
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="memberSearch" placeholder="Search by name, member ID, or email...">
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table" id="membersTable">
+                            <thead><tr><th>Member ID</th><th>Full Name</th><th>Email</th><th>Phone</th><th>Type</th><th>Status</th><th>Actions</th></tr></thead>
+                            <tbody id="membersTableBody"></tbody>
+                        </table>
+                    </div>
+                    <div class="pagination" id="membersPagination"></div>
+                </div>
+
+                <!-- Loans Page -->
+                <div id="loans-page" class="page">
+                    <div class="page-header">
+                        <h2>Borrow & Return</h2>
+                    </div>
+                    <div class="loan-actions">
+                        <button class="btn-primary" id="issueBookBtn"><i class="fas fa-hand-holding-heart"></i> Issue Book</button>
+                        <button class="btn-secondary" id="returnBookBtn"><i class="fas fa-undo-alt"></i> Return Book</button>
+                    </div>
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="loanSearch" placeholder="Search loans...">
+                        <select id="loanStatusFilter">
+                            <option value="">All</option>
+                            <option value="active">Active</option>
+                            <option value="returned">Returned</option>
+                            <option value="overdue">Overdue</option>
+                        </select>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table" id="loansTable">
+                            <thead><tr><th>Book</th><th>Member</th><th>Issue Date</th><th>Due Date</th><th>Status</th><th>Fine (KES)</th><th>Actions</th></tr></thead>
+                            <tbody id="loansTableBody"></tbody>
+                        </table>
+                    </div>
+                    <div class="pagination" id="loansPagination"></div>
+                </div>
+
+                <!-- Reports Page -->
+                <div id="reports-page" class="page">
+                    <div class="page-header">
+                        <h2>Analytics & Reports</h2>
+                    </div>
+                    <div class="reports-grid">
+                        <div class="report-card">
+                            <h3>Popular Books</h3>
+                            <canvas id="popularBooksChart" height="250"></canvas>
+                        </div>
+                        <div class="report-card">
+                            <h3>Overdue Items</h3>
+                            <div id="overdueSummary"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fines & Payments Page -->
+                <div id="fines-page" class="page">
+                    <div class="page-header">
+                        <h2>Fine Management</h2>
+                    </div>
+                    <div class="fine-info-box">
+                        <i class="fas fa-info-circle"></i>
+                        <div>
+                            <strong>Fine Rate: KES 50 per day</strong><br>
+                            Late fines accrue at KES 50 per day for regular members. Student rate: KES 25/day.
+                        </div>
+                    </div>
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="fineSearch" placeholder="Search by member name or ID...">
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table" id="finesTable">
+                            <thead><tr><th>Member</th><th>Book</th><th>Fine Amount (KES)</th><th>Status</th><th>Actions</th></tr></thead>
+                            <tbody id="finesTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for Forms -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Modal Title</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Pay Fine with M-PESA</h3>
+                <button class="modal-close" onclick="closePaymentModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="paymentModalBody"></div>
+        </div>
+    </div>
+
+    <!-- Notification Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
